@@ -29,6 +29,7 @@
 - **Respaldos:** descargar y restaurar el respaldo JSON del local.
 - **Concurrencia:** bloqueo optimista al guardar; si otro usuario guardó antes, tu copia se conserva en un respaldo local (`aquapro_conflicto_*`) en lugar de perderse en silencio.
 - **Auditoría:** registro de las operaciones principales (ventas, recargas, caja, abonos, productos, configuración, respaldo) con fecha, usuario y detalle; visible en Configuración.
+- **Gestión**: edición y eliminación de clientes, productos y gastos; las solicitudes QR pendientes se pueden descartar.
 - **Reportes:** filtros por rango de fechas, balance ingresos − gastos y exportación CSV del rango.
 - **Personal:** el módulo Usuarios muestra el personal de Supabase; administradores y super administradores crean cuentas nuevas desde la app (Edge Function `admin-create-user`) y editan rol, local, estado y la marca de super administrador (según RLS).
 - **Recuperar contraseña:** enlace real por correo con Supabase Auth y formulario para establecer la nueva contraseña.
