@@ -44,7 +44,7 @@ function updateClock(){let e=$('#clock');if(e)e.textContent=new Date().toLocaleT
 updateClock();setInterval(updateClock,1000);
 $('#year').textContent=new Date().getFullYear();
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-function go(p){page=p;$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const title=$('#pageTitle');if(title)title.textContent=pageTitle(p);render()}
+function go(p){page=p;$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const title=$('#pageTitle');if(title)title.textContent=pageTitle(p);window.scrollTo(0,0);render()}
 function render(){
  const target=$('#page');
  if(!target)return;
