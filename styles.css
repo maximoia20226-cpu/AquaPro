@@ -224,8 +224,8 @@ footer{color:#78a9d8}
 body{background:#020b23 radial-gradient(ellipse at 78% 2%,#073d8b 0%,#031a4b 43%,#01091e 100%);background-attachment:fixed}
 .app{min-height:100vh}
 .sidebar{width:250px;min-width:250px;padding:0 10px 12px;background:linear-gradient(180deg,#00183e 0%,#00102f 60%,#000a21 100%);border-right:2px solid #008cff;box-shadow:7px 0 28px #00152f}
-.brand{height:266px;min-height:266px;margin:0 -10px 0;padding:0;border:0;border-bottom:2px solid #078bff;background:url("assets/aquapro-brand-reference.jpg") center top/100% 100% no-repeat;position:relative;display:block}
-.brand>*{visibility:hidden}
+.brand{height:auto;min-height:186px;margin:0 -10px 0;padding:14px 6px 12px;border:0;border-bottom:2px solid #078bff;background:radial-gradient(ellipse at 50% 15%,#0b4f8f 0%,#041c38 62%,#02101f 100%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.brand>*{visibility:visible}
 .nav-label{padding:13px 10px 7px;color:#27dfff;font-size:10px;letter-spacing:2px}
 .nav-item{min-height:47px;margin:3px 0;padding:8px 11px;border:1px solid #075db5;border-radius:12px;background:linear-gradient(110deg,#062b61,#04183f 75%);color:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 1px 3px #ffffff22,0 3px 9px #0008}
 .nav-item i{font-size:21px;filter:drop-shadow(0 0 5px #4beaff);width:27px}
@@ -330,14 +330,14 @@ body{background:#020b23 radial-gradient(ellipse at 78% 2%,#073d8b 0%,#031a4b 43%
  .aquapro-quick-grid button{height:125px}
 }
 @media(max-width:980px){
- .sidebar{width:190px;min-width:190px}.brand{height:210px;min-height:210px}
+ .sidebar{width:190px;min-width:190px}.brand{height:auto;min-height:150px}
  .aquapro-workspace{grid-template-columns:1fr}
  .aquapro-pos-body{grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr) minmax(180px,.8fr)}
  .aquapro-quick-grid button{height:105px}
  .aquapro-bottom{grid-template-columns:1fr 1fr}.aquapro-sales-chart{grid-column:1/-1}
 }
 @media(max-width:700px){
- .app{display:block}.sidebar{width:100%;min-width:0;padding:0 10px 8px}.brand{height:125px;min-height:125px;background-size:auto 180px;background-position:center 34%}
+ .app{display:block}.sidebar{width:100%;min-width:0;padding:0 10px 8px}.brand{height:auto;min-height:96px;flex-direction:row;gap:8px;padding:8px 6px}
  .sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.nav-label{grid-column:1/-1}
  .nav-item{min-height:40px;margin:0;font-size:11px}
  .side-foot{display:none}.main{padding:8px}
@@ -412,6 +412,10 @@ body{background:#020b23 radial-gradient(ellipse at 78% 2%,#073d8b 0%,#031a4b 43%
 .login-quote{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-style:italic;font-size:15px;color:#b9d5e8;z-index:2;margin:0}
 @media(max-width:760px){.login-card{grid-template-columns:1fr;width:min(420px,92vw);padding:24px;max-height:90vh;overflow:auto}.login-brand{border-right:0;border-bottom:1px solid #ffffff1f;padding:0 0 18px;margin-bottom:18px}.login-logo{width:60px;height:60px}.login-brand h1{font-size:32px}.login-panel{padding-left:0}.login-jug{opacity:.3}.login-quote{display:none}}
 .brand-editable{cursor:pointer}
+.brand .brand-logo{width:78px;height:78px}
+.brand-word b{font-size:30px}
+.brand-word small{font-size:9px;letter-spacing:1.1px}
+@media(max-width:720px){.brand .brand-logo{width:52px;height:52px}.brand-word b{font-size:23px}.brand-word{text-align:left}}
 .brand-editable b{transition:.2s}
 .brand-editable:hover b{text-shadow:0 0 14px #26d9ff}
 .brand-editable b::after{content:' ✎';font-size:11px;color:#8fc3ea;vertical-align:middle}
