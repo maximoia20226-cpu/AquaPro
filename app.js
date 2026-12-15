@@ -189,7 +189,8 @@ function dashboard(){
 
 function qrEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function supabaseConfigured(){return !!(window.AQUAPRO_SUPABASE_CONFIG?.url&&window.AQUAPRO_SUPABASE_CONFIG?.anonKey&&!String(window.AQUAPRO_SUPABASE_CONFIG.url).includes('TU-PROYECTO'))}
-function initAquaSupabase(){if(!supabaseConfigured()||!window.supabase)return false;try{if(!aquaSupabase)aquaSupabase=window.supabase.createClient(window.AQUAPRO_SUPABASE_CONFIG.url,window.AQUAPRO_SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});return true}catch(e){console.error(e);return false}}
+const aquaAuthStorage={getItem:k=>sessionStorage.getItem(k)||localStorage.getItem(k),setItem:(k,v)=>{if(localStorage.getItem('aquapro_remember')==='1')localStorage.setItem(k,v);else sessionStorage.setItem(k,v)},removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
+function initAquaSupabase(){if(!supabaseConfigured()||!window.supabase)return false;try{if(!aquaSupabase)aquaSupabase=window.supabase.createClient(window.AQUAPRO_SUPABASE_CONFIG.url,window.AQUAPRO_SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,storage:aquaAuthStorage}});return true}catch(e){console.error(e);return false}}
 function showAuthState(user){const open=$('#authOpen'),logout=$('#authLogout'),name=$('#userDisplay'),role=$('#userRole'),avatar=$('#userAvatar');if(open)open.hidden=!!user;if(logout)logout.hidden=!user;if(name)name.textContent=user?(user.email||'Personal AquaPro'):'Sin sesión';if(role)role.textContent=user?(isSuperAdmin?'Super administrador':(aquaProfile?.role||'Personal autorizado')):'Acceso local';if(avatar)avatar.textContent=user?(user.email||'AP').slice(0,2).toUpperCase():'AP'}
 function updateBusinessUI(){const sel=$('#businessSelect');if(sel){sel.hidden=!(isSuperAdmin&&businesses.length>1);sel.innerHTML=businesses.map(b=>`<option value="${b.id}" ${currentBusiness?.id===b.id?'selected':''}>${b.name}</option>`).join('')}if(currentBusiness)localStorage.setItem('aquapro_business_name',currentBusiness.name);$$('.nav-item[data-page]').forEach(b=>{b.hidden=!canAccess(b.dataset.page)||(b.dataset.page==='businesses'&&!isSuperAdmin)});const label=$('#connectionLabel');if(label)label.textContent=aquaUser?('Supabase · '+(currentBusiness?.name||'sin local')):'Modo local';updateBrandUI()}
 function brandName(){return currentBusiness?.name||localStorage.getItem('aquapro_business_name')||db.settings?.brand||'AquaPro'}
@@ -204,8 +205,8 @@ async function refreshBusinesses(){if(!aquaSupabase||!aquaUser)return;const {dat
 function normalizedDb(cloud){const c=cloud||{};const data={...structuredClone(defaults),...c,settings:{...defaults.settings,...c.settings},cash:{...structuredClone(defaults.cash),...c.cash,history:Array.isArray(c.cash?.history)?c.cash.history:[]}};for(const k of ['products','customers','sales','refills','movements','expenses','production','users','payments','auditLog','pausedSales'])if(!Array.isArray(data[k]))data[k]=structuredClone(defaults[k]||[]);return data}
 function startAuth(){
  if(!initAquaSupabase()){showAuthState(null);return}
- // La sesión se conserva solo si el usuario marcó "Recordarme".
- if(localStorage.getItem('aquapro_remember')!=='1')aquaSupabase.auth.signOut().catch(()=>{});
+ // La sesión sobrevive a la recarga; "Recordarme" decide si se guarda entre pestañas/equipos (localStorage) o solo en esta pestaña (sessionStorage).
+ const remember=$('#authRemember');if(remember)remember.checked=localStorage.getItem('aquapro_remember')==='1';
  const online=$('#loginOnline');if(online){const ok=supabaseConfigured();online.innerHTML='<i></i>'+(ok?'Sistema en línea':'Modo local');online.classList.toggle('offline',!ok)}
  aquaSupabase.auth.onAuthStateChange((event,session)=>{
   aquaUser=session?.user||null;
