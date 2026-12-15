@@ -9,3 +9,4 @@ node_modules/
 .vercel
 supabase-db-password.local.txt
 supabase/.temp/
+*.out
