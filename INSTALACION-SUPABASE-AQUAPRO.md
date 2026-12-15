@@ -1,47 +1,38 @@
-# AquaPro – activación de Supabase
+# AquaPro – activación de Supabase multi-local
 
-Proyecto Supabase: pendiente de conectar (`supabase-config.js`).
+Proyecto Supabase actual: `AquaPro` (`bnbknpudugrzcnodlwbe`, región us-east-2).
 
-## 1. Crear el proyecto
+## 1. Configuración del cliente
 
-1. Entra a https://supabase.com y crea un proyecto (guarda la contraseña de la base de datos).
-2. En **Project Settings > API** copia:
-   - **Project URL** → `url` en `supabase-config.js`.
-   - **anon public key** → `anonKey` en `supabase-config.js`.
-
-La clave `anon` es pública por diseño; la seguridad de los datos depende de las políticas RLS del esquema.
+En **Project Settings > API** copia la **Project URL** y la clave pública (`publishable` o `anon`) en `supabase-config.js`. La clave pública es segura para el navegador; la seguridad depende de RLS.
 
 ## 2. Crear las tablas y políticas
 
-1. Abre **SQL Editor** en el panel de Supabase.
-2. Pega y ejecuta todo el contenido de `supabase/schema.sql`.
+- Proyecto nuevo: ejecuta `supabase/schema.sql` completo en el SQL Editor.
+- Proyecto que ya tenía la versión de un solo local: ejecuta `supabase/migrations/20261215_multilocal.sql`.
 
-El esquema crea `staff`, `app_data` y `qr_orders`, activa RLS, las políticas de acceso, Realtime y los permisos.
+El esquema crea `businesses`, `staff`, `app_data` y `qr_orders`, activa RLS, las políticas por local, Realtime y los permisos.
 
-## 3. Crear el administrador
+## 3. Crear el super administrador
 
-1. En **Authentication > Users** crea el usuario administrador (correo y contraseña).
+1. En **Authentication > Users** crea el usuario (correo y contraseña).
 2. Copia su **UID**.
-3. En el SQL Editor ejecuta, sustituyendo los datos:
+3. En el SQL Editor:
 
 ```sql
-insert into public.staff (id, name, email, role, active)
-values ('PEGA-EL-UID-DEL-USUARIO', 'Administrador', 'admin@tuempresa.com', 'admin', true)
-on conflict (id) do update set role = 'admin', active = true;
+insert into public.staff (id, name, email, role, active, is_super_admin)
+values ('PEGA-EL-UID', 'Administrador', 'admin@tuempresa.com', 'admin', true, true)
+on conflict (id) do update set is_super_admin = true, active = true;
 ```
 
 No guardes la contraseña en la tabla `staff`.
 
-## 4. Roles de personal
+## 4. Locales y personal
 
-Crea cada empleado primero en Authentication y luego su ficha en `staff` usando el UID:
-
-- `role`: `operator` para operador o `cashier` para caja.
-- `name`: nombre que se mostrará en la ficha del empleado.
-- `email`: correo de acceso.
-- `active`: `true` para permitir el acceso; `false` para bloquearlo.
-
-Los roles `admin`, `operator` y `cashier` tienen acceso a los datos operativos en esta versión. La separación de permisos por pantalla todavía no está implementada; no asignes cuentas a personas que no deban ver ventas, caja e inventario.
+- El super administrador crea los locales desde el módulo **Negocios** de la app (nombre y código para el QR).
+- Para cada empleado: créalo en Authentication y añade su ficha en `staff` con `business_id` del local, `role` (`admin`, `operator` o `cashier`) y `active: true`.
+- `is_super_admin: true` solo para cuentas que deban ver todos los locales.
+- Los roles tienen acceso general dentro de su local; la separación fina por pantalla todavía no está implementada.
 
 ## 5. Publicar el sitio
 
@@ -50,18 +41,18 @@ Publica juntos `index.html`, `pedido.html`, `app.js`, `public-order.js`, `supaba
 ## 6. Prueba de funcionamiento
 
 1. Abre el sitio publicado y pulsa **Iniciar sesión**.
-2. Entra con el usuario creado en Authentication y registrado en `staff`.
-3. Confirma que el indicador cambie a **Supabase · conectado** y que los datos se carguen.
-4. Registra una venta de prueba y revisa la fila `main` de la tabla `app_data`.
-5. Desde otro navegador/dispositivo, inicia sesión y comprueba que los cambios remotos se reflejen.
-6. Abre el módulo Autoservicio QR, escanea el QR desde un teléfono y envía una solicitud de prueba.
+2. Entra con el usuario super administrador y confirma que aparece el módulo **Negocios**.
+3. Crea un local de prueba y entra con el selector superior.
+4. Registra una venta de prueba y revisa la fila del local en `app_data`.
+5. Desde otro navegador, entra al mismo local y comprueba que los cambios remotos se reflejen.
+6. Abre Autoservicio QR, escanea el QR del local desde un teléfono y envía una solicitud de prueba.
 7. En el panel QR registra la solicitud solo después de verificar precio, cantidad y pago.
 
 ## Alcance técnico y límites actuales
 
-- Ventas, recargas, clientes, productos, inventario, producción, caja, gastos y reportes se guardan en la estructura `app_data.data` (fila `main`) y se sincronizan al guardar con sesión activa.
-- La sincronización en tiempo real escucha esa fila completa. Es una primera integración para un negocio pequeño; varios empleados editando simultáneamente pueden sobrescribir cambios. Para operación multiusuario intensiva conviene migrar a tablas independientes y escrituras transaccionales.
-- Postgres no tiene el límite de 1 MiB por documento de Firestore, pero un único JSON gigante sigue siendo poco eficiente: si el historial crece, `app_data` debe dividirse en tablas.
-- Los QR crean solicitudes, no cobran automáticamente ni reservan inventario. El personal debe validar y registrar.
-- La ficha de `staff` autoriza acceso general; los permisos granulares por módulo y la administración de empleados desde la interfaz quedan para una siguiente etapa.
-- `supabase/schema.sql` debe ejecutarse manualmente en el panel; no se ha conectado a tu proyecto desde aquí.
+- Cada local guarda toda su operación en una fila de `app_data` (`data` JSON) y se sincroniza en tiempo real.
+- Varios empleados del mismo local editando a la vez pueden sobrescribir cambios. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
+- Un JSON gigante por local sigue siendo poco eficiente si el historial crece: `app_data` debe dividirse en tablas.
+- Los QR crean solicitudes, no cobran ni reservan inventario. El personal debe validar y registrar.
+- La administración de cuentas de empleados se hace en el panel de Supabase; la app solo administra los locales y muestra el personal.
+- `supabase/schema.sql` debe ejecutarse manualmente en el panel.

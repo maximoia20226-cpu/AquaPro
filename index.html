@@ -24,13 +24,14 @@
     <button class="nav-item" data-page="reports"><i>▥</i>Reportes</button>
     <button class="nav-item" data-page="qr"><i>▦</i>Autoservicio QR</button>
     <div class="nav-label">ADMINISTRACIÓN</div>
+    <button class="nav-item" data-page="businesses" id="navBusinesses" hidden><i>🏢</i>Negocios</button>
     <button class="nav-item" data-page="users"><i>♧</i>Usuarios</button>
     <button class="nav-item" data-page="settings"><i>⚙</i>Configuración</button>
   </nav>
   <div class="side-foot"><span class="live-dot"></span> Sistema operativo <small id="connectionLabel">Modo local</small></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="top-date"><span class="calendar-icon">▦</span><span id="today"></span><span class="clock-icon">◷</span><b id="clock">03:25:17 PM</b></div><div class="top-actions"><div class="avatar" id="userAvatar">AP</div><div><b id="userDisplay">Sin sesión</b><small id="userRole">Acceso local</small></div><button class="btn ghost" id="authOpen" type="button">Iniciar sesión</button><button class="btn ghost" id="authLogout" type="button" hidden>Cerrar sesión</button></div></header>
+<header class="topbar"><div class="top-date"><span class="calendar-icon">▦</span><span id="today"></span><span class="clock-icon">◷</span><b id="clock">03:25:17 PM</b></div><div class="top-actions"><select class="field" id="businessSelect" hidden aria-label="Local activo"></select><div class="avatar" id="userAvatar">AP</div><div><b id="userDisplay">Sin sesión</b><small id="userRole">Acceso local</small></div><button class="btn ghost" id="authOpen" type="button">Iniciar sesión</button><button class="btn ghost" id="authLogout" type="button" hidden>Cerrar sesión</button></div></header>
 <section id="page" class="page"></section>
 <footer>© <span id="year"></span> AquaPro · Gestión inteligente del agua</footer>
 </main>
