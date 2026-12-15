@@ -28,11 +28,10 @@ Proyecto: AquaPro (bnbknpudugrzcnodlwbe · us-east-2)
 IMPORTANTE SOBRE EL ALCANCE ACTUAL
 ---------------------------------
 - Cada local tiene datos, personal y QR propios; RLS los aísla.
-- La sincronización usa una fila JSON por local y una escucha
-  en tiempo real; varios empleados editando a la vez pueden
-  sobrescribir cambios.
-- La lista de Usuarios del menú muestra el personal de Supabase;
-  las cuentas se crean en el panel de Supabase, no en la app.
+- Los datos se guardan normalizados por entidad (productos, ventas,
+  recargas, clientes, caja...) y se sincronizan en tiempo real.
+- La lista de Usuarios del menú administra el personal de Supabase;
+  las cuentas nuevas se crean desde la app o el panel.
 - El formulario QR recibe solicitudes; no cobra ni descuenta
   inventario hasta que un empleado valide y registre.
 - Las políticas permiten crear solicitudes QR sin iniciar sesión

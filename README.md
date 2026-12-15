@@ -41,6 +41,8 @@
 - `supabase-config.js`: URL del proyecto Supabase y clave pública.
 - `supabase/schema.sql`: esquema completo para un proyecto nuevo.
 - `supabase/migrations/20261215_multilocal.sql`: migración multi-local aplicada al proyecto actual.
+- `supabase/migrations/20261215_normalizar_datos.sql`: migración a tablas normalizadas.
+- `supabase/functions/admin-create-user/`: Edge Function para crear empleados desde la app.
 - `assets/`: recursos gráficos AquaPro.
 
 ## Publicación

@@ -50,9 +50,10 @@ Publica juntos `index.html`, `pedido.html`, `app.js`, `public-order.js`, `supaba
 
 ## Alcance técnico y límites actuales
 
-- Cada local guarda toda su operación en una fila de `app_data` (`data` JSON) y se sincroniza en tiempo real.
-- La sincronización detecta conflictos de escritura (bloqueo optimista): si otro usuario guardó antes, tu copia se conserva en un respaldo local (`aquapro_conflicto_*`) en lugar de perderse en silencio. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
-- Un JSON gigante por local sigue siendo poco eficiente si el historial crece: `app_data` debe dividirse en tablas.
+- Los datos están normalizados por entidad (`products`, `customers`, `sales`, `refills`, `movements`, `expenses`, `production`, `payments`, `audit_log`, `paused_sales`, `settings`, `cash_state`, `cash_history`): cada registro es una fila y los guardados sincronizan solo lo que cambió.
+- `app_data` se conserva únicamente como respaldo de la migración inicial; la app ya no escribe ahí.
+- La sincronización en tiempo real escucha las tablas del local. Los conflictos de un mismo registro se resuelven con la última escritura (por registro, no por todo el negocio).
+- Un proyecto nuevo requiere ejecutar `supabase/schema.sql` y las migraciones correspondientes en el SQL Editor.
 - Los QR crean solicitudes, no cobran ni reservan inventario. El personal debe validar y registrar.
 - La administración de cuentas de empleados se hace en el módulo Usuarios de la app o en el panel de Supabase. El módulo Usuarios usa la Edge Function `admin-create-user` (en `supabase/functions/`), que debe estar desplegada en Supabase para crear cuentas nuevas.
 - Para la recuperación de contraseña, registra la URL del sitio en Supabase > Authentication > URL Configuration.
