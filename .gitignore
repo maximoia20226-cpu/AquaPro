@@ -7,3 +7,5 @@ node_modules/
 .settings/
 
 .vercel
+supabase-db-password.local.txt
+supabase/.temp/
