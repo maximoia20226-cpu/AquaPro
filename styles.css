@@ -411,4 +411,8 @@ body{background:#020b23 radial-gradient(ellipse at 78% 2%,#073d8b 0%,#031a4b 43%
 .login-online.offline i{background:#ffb454;box-shadow:0 0 8px #ffb454}
 .login-quote{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-style:italic;font-size:15px;color:#b9d5e8;z-index:2;margin:0}
 @media(max-width:760px){.login-card{grid-template-columns:1fr;width:min(420px,92vw);padding:24px;max-height:90vh;overflow:auto}.login-brand{border-right:0;border-bottom:1px solid #ffffff1f;padding:0 0 18px;margin-bottom:18px}.login-logo{width:60px;height:60px}.login-brand h1{font-size:32px}.login-panel{padding-left:0}.login-jug{opacity:.3}.login-quote{display:none}}
+.brand-editable{cursor:pointer}
+.brand-editable b{transition:.2s}
+.brand-editable:hover b{text-shadow:0 0 14px #26d9ff}
+.brand-editable b::after{content:' ✎';font-size:11px;color:#8fc3ea;vertical-align:middle}
 
