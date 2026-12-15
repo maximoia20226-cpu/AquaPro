@@ -51,7 +51,7 @@ Publica juntos `index.html`, `pedido.html`, `app.js`, `public-order.js`, `supaba
 ## Alcance técnico y límites actuales
 
 - Cada local guarda toda su operación en una fila de `app_data` (`data` JSON) y se sincroniza en tiempo real.
-- Varios empleados del mismo local editando a la vez pueden sobrescribir cambios. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
+- La sincronización detecta conflictos de escritura (bloqueo optimista): si otro usuario guardó antes, tu copia se conserva en un respaldo local (`aquapro_conflicto_*`) en lugar de perderse en silencio. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
 - Un JSON gigante por local sigue siendo poco eficiente si el historial crece: `app_data` debe dividirse en tablas.
 - Los QR crean solicitudes, no cobran ni reservan inventario. El personal debe validar y registrar.
 - La administración de cuentas de empleados se hace en el panel de Supabase; la app administra locales, muestra el personal y permite editar fichas existentes.

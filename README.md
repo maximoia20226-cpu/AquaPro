@@ -27,6 +27,7 @@
 - **Caja:** apertura, cierre con arqueo real (dinero contado vs. esperado y diferencia).
 - **Clientes:** saldos por crédito y registro de abonos (USD/VES) que descuentan el saldo y actualizan caja si es efectivo.
 - **Respaldos:** descargar y restaurar el respaldo JSON del local.
+- **Concurrencia:** bloqueo optimista al guardar; si otro usuario guardó antes, tu copia se conserva en un respaldo local (`aquapro_conflicto_*`) en lugar de perderse en silencio.
 - **Auditoría:** registro de las operaciones principales (ventas, recargas, caja, abonos, productos, configuración, respaldo) con fecha, usuario y detalle; visible en Configuración.
 - **Reportes:** filtros por rango de fechas, balance ingresos − gastos y exportación CSV del rango.
 - **Personal:** el módulo Usuarios muestra el personal de Supabase; administradores y super administradores editan rol, local, estado y la marca de super administrador (según RLS).
