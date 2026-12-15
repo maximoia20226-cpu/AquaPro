@@ -1,0 +1,33 @@
+AQUAPRO - CONFIGURACIÓN SUPABASE
+================================
+1. Crea un proyecto en https://supabase.com
+2. Project Settings > API: copia la URL y la anon public key
+   en supabase-config.js.
+3. SQL Editor: ejecuta el contenido completo de supabase/schema.sql.
+4. Authentication > Users: crea una cuenta para cada empleado autorizado.
+   No compartas contraseñas.
+5. En staff crea la ficha de cada usuario con su UID:
+   role = admin | operator | cashier, active = true.
+6. Hosting: publica juntos index.html, pedido.html, app.js,
+   public-order.js, supabase-config.js, styles.css y la carpeta assets.
+   Usa HTTPS. Los QR se generan con la URL pública del sitio.
+7. Entra en AquaPro con el botón Iniciar sesión. La app carga app_data/main
+   desde Supabase (o sube la base local inicial) y escucha cambios en vivo.
+   Las solicitudes públicas se guardan en qr_orders.
+8. Prueba primero una solicitud QR de recarga y verifica que aparezca en la
+   bandeja del sistema. Regístrala solo después de comprobar precio y cantidad.
+
+IMPORTANTE SOBRE EL ALCANCE ACTUAL
+---------------------------------
+- El acceso con Supabase Auth se usa en toda la aplicación.
+- Los módulos de ventas, recargas, inventario, caja y reportes operan con los
+  datos de la aplicación y se replican en Supabase después de iniciar sesión.
+- La lista de Usuarios del menú es actualmente un registro local; todavía no
+  administra roles/permisos reales de Supabase Auth.
+- El formulario QR recibe solicitudes, no procesa pagos automáticamente ni
+  descuenta inventario hasta que un empleado valide y registre la solicitud.
+- Las reglas RLS permiten crear solicitudes QR sin iniciar sesión para que el
+  cliente pueda enviar el formulario. La lectura y gestión de solicitudes y
+  los documentos internos requieren autenticación de personal.
+- Haz una copia de seguridad desde Configuración antes de probar con datos
+  reales. No desactives RLS ni publiques políticas abiertas.

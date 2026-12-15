@@ -1,0 +1,9 @@
+# Dependencias del proyecto no aplican: AquaPro es estático.
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
+.settings/
+
+.vercel

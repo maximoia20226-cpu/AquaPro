@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaPro | Gestión de Embotelladora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img class="brand-logo" src="assets/aquapro-drop.svg" alt="Gota de agua AquaPro 3D"><div class="brand-word"><b>Aqua<span>Pro</span></b><small>Embotelladora y Recarga de Agua</small></div></div>
+  <div class="nav-label">MENÚ PRINCIPAL</div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="dashboard"><i>◈</i>Inicio</button>
+    <button class="nav-item" data-page="sales"><i>🛒</i>Ventas</button>
+    <button class="nav-item" data-page="refills"><i>💧</i>Recargas</button>
+    <button class="nav-item" data-page="customers"><i>♙</i>Clientes</button>
+    <button class="nav-item" data-page="products"><i>▦</i>Productos</button>
+    <button class="nav-item" data-page="inventory"><i>▣</i>Inventario</button>
+    <button class="nav-item" data-page="production"><i>⚙</i>Producción</button>
+    <button class="nav-item" data-page="cash"><i>▤</i>Caja</button>
+    <button class="nav-item" data-page="expenses"><i>↘</i>Gastos</button>
+    <button class="nav-item" data-page="reports"><i>▥</i>Reportes</button>
+    <button class="nav-item" data-page="qr"><i>▦</i>Autoservicio QR</button>
+    <div class="nav-label">ADMINISTRACIÓN</div>
+    <button class="nav-item" data-page="users"><i>♧</i>Usuarios</button>
+    <button class="nav-item" data-page="settings"><i>⚙</i>Configuración</button>
+  </nav>
+  <div class="side-foot"><span class="live-dot"></span> Sistema operativo <small id="connectionLabel">Modo local</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-date"><span class="calendar-icon">▦</span><span id="today"></span><span class="clock-icon">◷</span><b id="clock">03:25:17 PM</b></div><div class="top-actions"><div class="avatar" id="userAvatar">AP</div><div><b id="userDisplay">Sin sesión</b><small id="userRole">Acceso local</small></div><button class="btn ghost" id="authOpen" type="button">Iniciar sesión</button><button class="btn ghost" id="authLogout" type="button" hidden>Cerrar sesión</button></div></header>
+<section id="page" class="page"></section>
+<footer>© <span id="year"></span> AquaPro · Gestión inteligente del agua</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="authDialog"><form method="dialog" id="authForm"><div class="modal-head"><h2>Acceso a AquaPro</h2><span class="auth-lock" aria-label="Acceso protegido">🔒</span></div><p class="sub">Acceso protegido. Inicia sesión con el correo y contraseña registrados en Supabase.</p><div class="form-field"><label>Correo electrónico</label><input class="field" id="authEmail" type="email" autocomplete="username" required></div><div class="form-field"><label>Contraseña</label><input class="field" id="authPassword" type="password" autocomplete="current-password" required></div><p class="sub" id="authMessage" role="status"></p><div class="modal-actions"><button class="btn primary" id="authSubmit" type="submit" value="default">Entrar</button></div></form></dialog>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">Registro</h2><button class="x" value="cancel">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn ghost" value="cancel">Cancelar</button><button class="btn primary" id="modalSave" type="submit" value="default">Guardar</button></div></form></dialog>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="supabase-config.js"></script>
+<script defer src="app.js"></script>
+</body></html>
