@@ -54,6 +54,6 @@ Publica juntos `index.html`, `pedido.html`, `app.js`, `public-order.js`, `supaba
 - La sincronización detecta conflictos de escritura (bloqueo optimista): si otro usuario guardó antes, tu copia se conserva en un respaldo local (`aquapro_conflicto_*`) en lugar de perderse en silencio. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
 - Un JSON gigante por local sigue siendo poco eficiente si el historial crece: `app_data` debe dividirse en tablas.
 - Los QR crean solicitudes, no cobran ni reservan inventario. El personal debe validar y registrar.
-- La administración de cuentas de empleados se hace en el panel de Supabase; la app administra locales, muestra el personal y permite editar fichas existentes.
+- La administración de cuentas de empleados se hace en el módulo Usuarios de la app o en el panel de Supabase. El módulo Usuarios usa la Edge Function `admin-create-user` (en `supabase/functions/`), que debe estar desplegada en Supabase para crear cuentas nuevas.
 - Para la recuperación de contraseña, registra la URL del sitio en Supabase > Authentication > URL Configuration.
 - `supabase/schema.sql` debe ejecutarse manualmente en el panel.
