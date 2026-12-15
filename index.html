@@ -37,7 +37,33 @@
 </main>
 </div>
 <div class="toast" id="toast"></div>
-<dialog id="authDialog"><form method="dialog" id="authForm"><div class="modal-head"><h2>Acceso a AquaPro</h2><span class="auth-lock" aria-label="Acceso protegido">🔒</span></div><p class="sub">Acceso protegido. Inicia sesión con el correo y contraseña registrados en Supabase.</p><div class="form-field"><label>Correo electrónico</label><input class="field" id="authEmail" type="email" autocomplete="username" required></div><div class="form-field"><label>Contraseña</label><input class="field" id="authPassword" type="password" autocomplete="current-password" required></div><p class="sub" id="authMessage" role="status"></p><div class="modal-actions"><button class="btn primary" id="authSubmit" type="submit" value="default">Entrar</button></div></form></dialog>
+<dialog id="authDialog" class="login-dialog">
+<div class="login-scene" aria-hidden="true">
+  <span class="login-drop-glow"></span>
+  <img class="login-jug" src="assets/water-jug-splash.png" alt="">
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span><span class="bubble b5"></span>
+  <svg class="login-wave" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0,120 C240,40 480,200 720,120 C960,40 1200,200 1440,120 L1440,220 L0,220 Z" fill="#0b3f6b" opacity=".55"/><path d="M0,150 C240,80 480,220 720,150 C960,80 1200,220 1440,150 L1440,220 L0,220 Z" fill="#06294a" opacity=".8"/></svg>
+</div>
+<form method="dialog" id="authForm" class="login-card">
+  <div class="login-brand">
+    <img class="login-logo" src="assets/aquapro-drop.svg" alt="Gota AquaPro">
+    <h1>Aqua<span>Pro</span></h1>
+    <p>Embotelladora y Recarga de Agua</p>
+    <small>Bienvenido al Sistema</small>
+  </div>
+  <div class="login-panel">
+    <h2>💧 Iniciar Sesión</h2>
+    <div class="login-field"><label for="authEmail">Usuario / Correo Electrónico</label><div class="login-input"><span>👤</span><input id="authEmail" type="email" autocomplete="username" placeholder="admin" required></div></div>
+    <div class="login-field"><label for="authPassword">Contraseña</label><div class="login-input"><span>🔒</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••••••" required><button type="button" class="login-eye" id="authTogglePass" aria-label="Mostrar u ocultar contraseña">👁</button></div></div>
+    <div class="login-row"><label class="login-check"><input type="checkbox" id="authRemember"> Recordarme</label><button type="button" class="login-link" id="authForgot">¿Olvidaste tu contraseña?</button></div>
+    <p class="login-msg" id="authMessage" role="status"></p>
+    <button class="login-submit" id="authSubmit" type="submit" value="default">➜ Ingresar al Sistema</button>
+    <p class="login-note">Acceso para Administradores y Personal</p>
+    <div class="login-meta"><span>AquaPro v2.4 · Sistema de Gestión de Agua</span><span class="login-online" id="loginOnline"><i></i>Sistema en línea</span></div>
+  </div>
+</form>
+<p class="login-quote">Agua Pura… A Vida Mejor</p>
+</dialog>
 <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">Registro</h2><button class="x" value="cancel">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn ghost" value="cancel">Cancelar</button><button class="btn primary" id="modalSave" type="submit" value="default">Guardar</button></div></form></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

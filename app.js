@@ -130,7 +130,7 @@ function dashboard(){
 
 function qrEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function supabaseConfigured(){return !!(window.AQUAPRO_SUPABASE_CONFIG?.url&&window.AQUAPRO_SUPABASE_CONFIG?.anonKey&&!String(window.AQUAPRO_SUPABASE_CONFIG.url).includes('TU-PROYECTO'))}
-function initAquaSupabase(){if(!supabaseConfigured()||!window.supabase)return false;try{if(!aquaSupabase)aquaSupabase=window.supabase.createClient(window.AQUAPRO_SUPABASE_CONFIG.url,window.AQUAPRO_SUPABASE_CONFIG.anonKey,{auth:{persistSession:false,autoRefreshToken:true}});return true}catch(e){console.error(e);return false}}
+function initAquaSupabase(){if(!supabaseConfigured()||!window.supabase)return false;try{if(!aquaSupabase)aquaSupabase=window.supabase.createClient(window.AQUAPRO_SUPABASE_CONFIG.url,window.AQUAPRO_SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});return true}catch(e){console.error(e);return false}}
 function showAuthState(user){const open=$('#authOpen'),logout=$('#authLogout'),name=$('#userDisplay'),role=$('#userRole'),avatar=$('#userAvatar');if(open)open.hidden=!!user;if(logout)logout.hidden=!user;if(name)name.textContent=user?(user.email||'Personal AquaPro'):'Sin sesión';if(role)role.textContent=user?(isSuperAdmin?'Super administrador':(aquaProfile?.role||'Personal autorizado')):'Acceso local';if(avatar)avatar.textContent=user?(user.email||'AP').slice(0,2).toUpperCase():'AP'}
 function updateBusinessUI(){const sel=$('#businessSelect');if(sel){sel.hidden=!(isSuperAdmin&&businesses.length>1);sel.innerHTML=businesses.map(b=>`<option value="${b.id}" ${currentBusiness?.id===b.id?'selected':''}>${b.name}</option>`).join('')}const navBtn=$('#navBusinesses');if(navBtn)navBtn.hidden=!isSuperAdmin;const label=$('#connectionLabel');if(label)label.textContent=aquaUser?('Supabase · '+(currentBusiness?.name||'sin local')):'Modo local'}
 async function loadCloudData(){if(!aquaSupabase||!aquaUser)return;const {data:staff,error:staffError}=await aquaSupabase.from('staff').select('*').eq('id',aquaUser.id).maybeSingle();if(staffError||!staff||staff.active!==true){toast('Cuenta sin autorización. Solicita al administrador que registre tu usuario.');await aquaSupabase.auth.signOut();return}aquaProfile=staff;isSuperAdmin=!!staff.is_super_admin;const {data:list}=await aquaSupabase.from('businesses').select('*').order('name');businesses=list||[];if(isSuperAdmin){const saved=localStorage.getItem('aquapro_business');currentBusiness=businesses.find(b=>b.id===saved)||businesses[0]||null}else{currentBusiness=businesses.find(b=>b.id===staff.business_id)||null}showAuthState(aquaUser);updateBusinessUI();if(!currentBusiness){toast('Tu usuario no tiene un local asignado.');return}await loadBusinessCloudData()}
@@ -140,7 +140,9 @@ async function refreshBusinesses(){if(!aquaSupabase||!aquaUser)return;const {dat
 function applyCloudData(payload){const cloud=payload||{};db={...structuredClone(defaults),...cloud,settings:{...defaults.settings,...cloud.settings},cash:{...structuredClone(defaults.cash),...cloud.cash,history:Array.isArray(cloud.cash?.history)?cloud.cash.history:[]}};for(const k of ['products','customers','sales','refills','movements','expenses','production','users'])if(!Array.isArray(db[k]))db[k]=structuredClone(defaults[k]);localStorage.setItem(dbKey(),JSON.stringify(db));render()}
 function startAuth(){
  if(!initAquaSupabase()){showAuthState(null);return}
- // AQUAPRO solicita credenciales en cada nueva apertura: la sesión vive solo en esta pestaña.
+ // La sesión se conserva solo si el usuario marcó "Recordarme".
+ if(localStorage.getItem('aquapro_remember')!=='1')aquaSupabase.auth.signOut();
+ const online=$('#loginOnline');if(online){const ok=supabaseConfigured();online.innerHTML='<i></i>'+(ok?'Sistema en línea':'Modo local');online.classList.toggle('offline',!ok)}
  aquaSupabase.auth.onAuthStateChange((_event,session)=>{
   aquaUser=session?.user||null;
   showAuthState(aquaUser);
@@ -158,7 +160,7 @@ function startAuth(){
  });
  aquaSupabase.auth.getSession();
 }
-async function signInMain(){if(!initAquaSupabase())return;const email=$('#authEmail').value.trim(),password=$('#authPassword').value,msg=$('#authMessage'),btn=$('#authSubmit');if(!email||!password){msg.textContent='Escribe correo y contraseña.';return}btn.disabled=true;msg.textContent='Validando credenciales…';try{const {error}=await aquaSupabase.auth.signInWithPassword({email,password});if(error)throw error;$('#authDialog').close();$('#authPassword').value='';msg.textContent='';}catch(e){msg.textContent='No se pudo iniciar sesión: '+(String(e.message||'').toLowerCase().includes('invalid login')?'correo o contraseña incorrectos':e.message)}finally{btn.disabled=false}}
+async function signInMain(){if(!initAquaSupabase())return;const email=$('#authEmail').value.trim(),password=$('#authPassword').value,msg=$('#authMessage'),btn=$('#authSubmit');if(!email||!password){msg.textContent='Escribe correo y contraseña.';return}btn.disabled=true;msg.textContent='Validando credenciales…';try{localStorage.setItem('aquapro_remember',$('#authRemember')?.checked?'1':'0');const {error}=await aquaSupabase.auth.signInWithPassword({email,password});if(error)throw error;$('#authDialog').close();$('#authPassword').value='';msg.textContent='';}catch(e){msg.textContent='No se pudo iniciar sesión: '+(String(e.message||'').toLowerCase().includes('invalid login')?'correo o contraseña incorrectos':e.message)}finally{btn.disabled=false}}
 function qrPage(){
  const baseUrl=location.href.split('#')[0].replace(/index\.html(?:\?.*)?$/,'').replace(/\?.*$/,'');
  return `<div class="qr-module"><section class="qr-hero"><div><span class="eyebrow">AQUAPRO · AUTOSERVICIO</span><h2>Dos códigos. Menos esperas. Más atención.</h2><p>Los clientes registran su compra o recarga desde su teléfono mientras el equipo continúa llenando botellones. Las solicitudes llegan a esta bandeja para validarlas y registrarlas.</p></div><div class="qr-hero-drop">💧</div></section>
@@ -230,7 +232,7 @@ function field(name,label,type='text',value='',extra=''){return `<div class="for
 function handleClick(e){
  let b=e.target.closest('button');if(!b)return;
  if(b.id==='authOpen'){if(!initAquaSupabase())return toast('Supabase no está configurado');$('#authMessage').textContent='';$('#authDialog').showModal();return}
- if(b.id==='authLogout'){if(!aquaSupabase)return toast('Supabase no está disponible');b.disabled=true;aquaSupabase.auth.signOut().then(()=>{aquaProfile=null;if(cloudChannel){aquaSupabase.removeChannel(cloudChannel);cloudChannel=null}if(qrChannel){aquaSupabase.removeChannel(qrChannel);qrChannel=null}qrOrders=[];toast('Sesión cerrada correctamente');showAuthState(null);const dialog=$('#authDialog');if(dialog&&!dialog.open)dialog.showModal()}).catch(e=>toast('No se pudo cerrar sesión: '+e.message)).finally(()=>{b.disabled=false});return}
+ if(b.id==='authLogout'){if(!aquaSupabase)return toast('Supabase no está disponible');b.disabled=true;localStorage.removeItem('aquapro_remember');aquaSupabase.auth.signOut().then(()=>{aquaProfile=null;if(cloudChannel){aquaSupabase.removeChannel(cloudChannel);cloudChannel=null}if(qrChannel){aquaSupabase.removeChannel(qrChannel);qrChannel=null}qrOrders=[];toast('Sesión cerrada correctamente');showAuthState(null);const dialog=$('#authDialog');if(dialog&&!dialog.open)dialog.showModal()}).catch(e=>toast('No se pudo cerrar sesión: '+e.message)).finally(()=>{b.disabled=false});return}
  if(b.dataset.go){go(b.dataset.go);return}
  if(b.id==='addBusiness'&&isSuperAdmin){openModal('Nuevo local',field('name','Nombre del negocio')+field('slug','Código para el QR (opcional)','text',''),v=>{const name=String(v.name||'').trim();if(name.length<2)return toast('Escribe el nombre del local');const slug=slugify(v.slug||name);if(slug.length<2)return toast('Código inválido');aquaSupabase.from('businesses').insert({name,slug}).then(({error})=>{if(error)return toast('No se pudo crear el local: '+error.message);toast('Local creado');refreshBusinesses()})});return}
  if(b.dataset.enterBusiness){switchBusiness(b.dataset.enterBusiness);return}
@@ -266,6 +268,8 @@ $('#page').addEventListener('change',e=>{if(e.target.id==='saleProduct'||e.targe
 $('#modalForm').addEventListener('submit',e=>{if(!modalAction)return;e.preventDefault();let v=Object.fromEntries(new FormData(e.target).entries());modalAction(v);modalAction=null;$('#modal').close()});
 $('#authForm').addEventListener('submit',e=>{e.preventDefault();signInMain()});
 $('#businessSelect')?.addEventListener('change',e=>switchBusiness(e.target.value));
+$('#authTogglePass')?.addEventListener('click',()=>{const inp=$('#authPassword');if(inp)inp.type=inp.type==='password'?'text':'password'});
+$('#authForgot')?.addEventListener('click',()=>toast('Pide al administrador que restablezca tu contraseña desde Supabase.'));
 $('#authDialog').addEventListener('cancel',e=>{if(!aquaUser)e.preventDefault()});
 go('dashboard');
 startAuth();
