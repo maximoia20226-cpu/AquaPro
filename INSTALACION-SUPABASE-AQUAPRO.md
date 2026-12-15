@@ -32,7 +32,7 @@ No guardes la contraseña en la tabla `staff`.
 - El super administrador crea los locales desde el módulo **Negocios** de la app (nombre y código para el QR).
 - Para cada empleado: créalo en Authentication y añade su ficha en `staff` con `business_id` del local, `role` (`admin`, `operator` o `cashier`) y `active: true`.
 - `is_super_admin: true` solo para cuentas que deban ver todos los locales.
-- Los roles tienen acceso general dentro de su local; la separación fina por pantalla todavía no está implementada.
+- Los roles tienen acceso al menú según su rol (admin, operator, cashier) y el super administrador ve todo; los permisos finos por acción todavía no están implementados.
 
 ## 5. Publicar el sitio
 
@@ -54,5 +54,6 @@ Publica juntos `index.html`, `pedido.html`, `app.js`, `public-order.js`, `supaba
 - Varios empleados del mismo local editando a la vez pueden sobrescribir cambios. Para operación intensiva conviene migrar a tablas independientes y escrituras transaccionales.
 - Un JSON gigante por local sigue siendo poco eficiente si el historial crece: `app_data` debe dividirse en tablas.
 - Los QR crean solicitudes, no cobran ni reservan inventario. El personal debe validar y registrar.
-- La administración de cuentas de empleados se hace en el panel de Supabase; la app solo administra los locales y muestra el personal.
+- La administración de cuentas de empleados se hace en el panel de Supabase; la app administra locales, muestra el personal y permite editar fichas existentes.
+- Para la recuperación de contraseña, registra la URL del sitio en Supabase > Authentication > URL Configuration.
 - `supabase/schema.sql` debe ejecutarse manualmente en el panel.
