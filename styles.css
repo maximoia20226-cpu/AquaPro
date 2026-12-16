@@ -412,6 +412,18 @@ body{background:#020b23 radial-gradient(ellipse at 78% 2%,#073d8b 0%,#031a4b 43%
 .login-quote{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-style:italic;font-size:15px;color:#b9d5e8;z-index:2;margin:0}
 @media(max-width:760px){.login-card{grid-template-columns:1fr;width:min(420px,92vw);padding:24px;max-height:90vh;overflow:auto}.login-brand{border-right:0;border-bottom:1px solid #ffffff1f;padding:0 0 18px;margin-bottom:18px}.login-logo{width:60px;height:60px}.login-brand h1{font-size:32px}.login-panel{padding-left:0}.login-jug{opacity:.3}.login-quote{display:none}}
 .brand-editable{cursor:pointer}
+.menu-toggle{display:none}
+@media(max-width:720px){
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-size:19px;order:-1}
+ .sidebar{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);min-width:0;z-index:60;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding-bottom:18px;box-shadow:24px 0 60px #000a}
+ body.menu-open .sidebar{transform:none}
+ .menu-backdrop{position:fixed;inset:0;background:#020914cc;backdrop-filter:blur(2px);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+ body.menu-open .menu-backdrop{opacity:1;pointer-events:auto}
+ .form-grid{grid-template-columns:1fr}
+ .aquapro-jug-hero{min-height:170px}
+ .topbar{flex-wrap:wrap;gap:8px}
+ .top-actions{flex-wrap:wrap}
+}
 @media(max-width:720px){.sidebar{width:100%;min-width:0}#nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.nav-label{grid-column:1/-1}.side-foot{margin-top:8px}}
 .brand .brand-logo{width:78px;height:78px}
 .brand-word b{font-size:30px}

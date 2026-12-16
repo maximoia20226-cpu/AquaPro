@@ -93,7 +93,7 @@ function updateClock(){let e=$('#clock');if(e)e.textContent=new Date().toLocaleT
 updateClock();setInterval(updateClock,1000);
 $('#year').textContent=new Date().getFullYear();
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-function go(p){if(!canAccess(p)){toast('Tu rol no tiene acceso a este módulo');return}page=p;$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const title=$('#pageTitle');if(title)title.textContent=pageTitle(p);window.scrollTo(0,0);render()}
+function go(p){if(!canAccess(p)){toast('Tu rol no tiene acceso a este módulo');return}document.body.classList.remove('menu-open');const mt=$('#menuToggle');if(mt){mt.textContent='☰';mt.setAttribute('aria-expanded','false')}page=p;$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const title=$('#pageTitle');if(title)title.textContent=pageTitle(p);window.scrollTo(0,0);render()}
 function render(){
  const target=$('#page');
  if(!target)return;
@@ -361,6 +361,11 @@ $('#businessSelect')?.addEventListener('change',e=>switchBusiness(e.target.value
 $('#authTogglePass')?.addEventListener('click',()=>{const inp=$('#authPassword');if(inp)inp.type=inp.type==='password'?'text':'password'});
 $('#authForgot')?.addEventListener('click',async()=>{if(!initAquaSupabase())return toast('Supabase no está configurado');const email=$('#authEmail')?.value.trim();if(!email)return toast('Escribe tu correo en el campo de usuario y vuelve a pulsar');const {error}=await aquaSupabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});toast(error?'No se pudo enviar: '+error.message:'Si el correo existe, recibirás un enlace de restablecimiento')});
 document.querySelector('.brand-word')?.addEventListener('click',()=>{if(canRenameLocal())renameLocalDialog()});
+const menuToggle=$('#menuToggle');
+function setMenu(open){document.body.classList.toggle('menu-open',open);if(menuToggle){menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰'}}
+menuToggle?.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$('#menuBackdrop')?.addEventListener('click',()=>setMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 $('#authDialog').addEventListener('cancel',e=>{if(!aquaUser)e.preventDefault()});
 go('dashboard');
 startAuth();
